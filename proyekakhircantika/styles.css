@@ -1,0 +1,2691 @@
+:root {
+  --paper: #fbf7f4;
+  --ink: #1b1211;
+  --brown: #552d2f;
+  --tan: #865a3c;
+  --soft: #eee7e2;
+  --line: #5f5552;
+  --accent: #d55355;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button,
+a,
+input[type="submit"],
+input[type="button"],
+.book-card-link,
+.nav-links a,
+.bubble,
+.social-icon,
+.genre-card,
+.back-link,
+.add-review-button {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Montserrat", Arial, sans-serif;
+  border: 1px solid #111;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  display: grid;
+  grid-template-columns: auto 1fr minmax(170px, 250px) auto;
+  align-items: center;
+  gap: 22px;
+  min-height: 70px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--tan);
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 26px;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  transform: translateY(-1px) scale(1.05);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  color: rgba(85, 45, 47, 0.9);
+}
+
+.search-form input {
+  width: 100%;
+  height: 30px;
+  border: 1px solid #222;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0 25px;
+  color: #8f6c61;
+  font: 16px "Montserrat", sans-serif;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-form input:hover,
+.search-form input:focus {
+  border-color: var(--tan);
+  box-shadow: 0 0 0 3px rgba(134, 90, 60, 0.1), inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.profile-link {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+}
+
+.profile-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  background: #050505;
+  border: 1px solid #050505;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-link:hover .profile-icon,
+.profile-link:focus-visible .profile-icon {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .18);
+}
+
+.profile-icon::before,
+.profile-icon::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+}
+
+.profile-icon::before {
+  width: 13px;
+  height: 13px;
+  top: 8px;
+  left: 50%;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.profile-icon::after {
+  width: 26px;
+  height: 15px;
+  left: 50%;
+  bottom: 7px;
+  border-radius: 16px 16px 8px 8px;
+  transform: translateX(-50%);
+}
+
+.profile-icon.is-logged-in {
+  background: #fff;
+  border-color: #1d1716;
+  padding: 2px;
+}
+
+.profile-icon.is-logged-in::before,
+.profile-icon.is-logged-in::after {
+  content: none;
+}
+
+.profile-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Navbar compatibility for auth/admin pages */
+.auth-wrap .site-header,
+.profile-setup .site-header,
+.admin-body .site-header {
+  display: none;
+}
+
+.hero {
+  min-height: 445px;
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(320px, 48%);
+  align-items: start;
+  gap: 24px;
+  padding: 48px 40px 40px;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  color: var(--brown);
+  font: 700 68px/1.2 "Libre Baskerville", Georgia, serif;
+}
+
+.hero-copy p {
+  margin: 10px 0 0;
+  font-family: "Parisienne", cursive;
+}
+
+.recommended {
+  position: relative;
+  padding-top: 2px;
+}
+
+.recommended h2 {
+  margin: 0 0 8px;
+  font: 400 27px "Libre Baskerville", Georgia, serif;
+}
+
+.empty-book-strip {
+  width: min(275px, 100%);
+  min-height: 188px;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border: 1px dashed #b9aaa3;
+  border-radius: 10px;
+  color: #8a716a;
+  font-size: 13px;
+  text-align: center;
+}
+
+.recommended-strip {
+  width: min(275px, 100%);
+  height: 188px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.recommended-book {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.recommended-book:hover,
+.recommended-book:focus-visible {
+  flex-grow: 1.18;
+  transform: scale(1.08) rotate(-0.5deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+.recommended-book img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.round-next {
+  position: absolute;
+  left: min(282px, calc(100% - 38px));
+  top: 116px;
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 50%;
+  color: #b59f95;
+  background: #eee2dc;
+  font: 700 24px/20px Georgia, serif;
+  text-align: center;
+}
+
+.discover-panel {
+  min-height: 460px;
+  position: relative;
+  padding: 1px 24px 70px;
+}
+
+.floating-title {
+  width: min(378px, calc(100% - 48px));
+  margin: -2px auto 0;
+  padding: 26px 18px 28px;
+  border: 1px solid #222;
+  border-radius: 0 0 13px 13px;
+  box-shadow: 10px 12px 14px rgba(0, 0, 0, .25);
+  color: var(--brown);
+  text-align: center;
+  font: 18px "Gravitas One", Georgia, serif;
+}
+
+.icon-field {
+  width: min(560px, 100%);
+  height: 345px;
+  margin: 34px auto 0;
+  position: relative;
+}
+
+.bubble {
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  border: 1px solid #9d7471;
+  border-radius: 50%;
+  box-shadow: inset 14px 11px 18px rgba(0, 0, 0, .3);
+  color: var(--brown);
+  font: 700 62px/1 "Montserrat", sans-serif;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.bubble:hover,
+.bubble:focus-visible {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow:
+    inset 14px 11px 18px rgba(0, 0, 0, .3),
+    0 12px 24px rgba(0, 0, 0, 0.22);
+  outline: none;
+}
+
+.flower { left: 0; top: 5px; }
+.search { right: 0; top: 0; font-size: 88px; }
+.crown { left: calc(50% - 52px); top: 96px; }
+.heart { left: 0; bottom: 0; }
+.chart { right: 0; bottom: 0; }
+
+.top-button,
+.floating-top-button {
+  width: 156px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px auto 0;
+  border: 1px solid #555;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, .2);
+  font: 14px "Libre Baskerville", Georgia, serif;
+}
+
+.top-button:hover,
+.floating-top-button:hover,
+.top-button:focus-visible,
+.floating-top-button:focus-visible {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.top-button:active,
+.floating-top-button:active {
+  transform: scale(0.98);
+}
+
+.floating-top-button {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.floating-top-button.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.floating-top-button:hover,
+.floating-top-button:focus-visible {
+  transform: translate(-50%, -2px) scale(1.05);
+}
+
+.floating-top-button:active {
+  transform: translate(-50%, 0) scale(0.98);
+}
+
+.about-section {
+  min-height: 230px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  position: relative;
+  padding: 18px 10px 80px;
+}
+
+.about-section h2 {
+  margin: 0 0 8px;
+  font: 800 14px "Montserrat", sans-serif;
+}
+
+.about-section p {
+  max-width: 430px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.22;
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: repeat(3, 54px);
+  gap: 14px 22px;
+  align-items: center;
+  width: max-content;
+}
+
+.social-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-icon:hover,
+.social-icon:focus-visible {
+  transform: translateY(-4px) rotate(5deg) scale(1.1);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  outline: none;
+}
+
+.social-icon:hover,
+.social-icon:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, .16);
+  outline: none;
+}
+
+.social-icon img {
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+
+.ig {
+  background: #050505;
+}
+
+.ig img {
+  filter: invert(1);
+}
+
+.gh {
+  background: #a142f4;
+}
+
+.gh img {
+  filter: brightness(0) invert(1);
+}
+
+.gr {
+  background: #efcaa9;
+}
+
+.social-icon i {
+  font-size: 22px;
+  display: inline-block;
+}
+
+footer {
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  border-top: 1px solid #e0bfbd;
+  box-shadow: 0 -12px 24px rgba(0, 0, 0, .08);
+  font: 12px "Libre Baskerville", Georgia, serif;
+}
+
+.page-header,
+.detail-header {
+  min-height: 86px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #493a36;
+  font: 58px/.75 "Gravitas One", Georgia, serif;
+}
+
+.page-header p {
+  margin: 0 0 0 2px;
+  font: 27px/.8 "Great Vibes", cursive;
+}
+
+.back-link,
+.auth-back {
+  font: 800 27px "Montserrat", sans-serif;
+  letter-spacing: 2px;
+}
+
+.back-link:hover,
+.auth-back:hover,
+.back-link:focus-visible,
+.auth-back:focus-visible {
+  transform: translateX(-4px);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.book-page {
+  min-height: 400px;
+  padding: 24px 46px 56px;
+}
+
+.empty-grid {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #c9bab5;
+  color: #8c7470;
+  text-align: center;
+}
+
+.more-button {
+  width: 230px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto 0;
+  border: 1px solid #ff8e8e;
+  border-radius: 999px;
+  background: #fff4f2;
+  color: var(--accent);
+  font: 700 31px "Libre Baskerville", Georgia, serif;
+}
+
+.more-button:hover,
+.more-button:focus-visible {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 10px 25px rgba(213, 83, 85, 0.3);
+}
+
+.more-button:active {
+  transform: scale(0.97);
+}
+
+.search-header {
+  align-items: center;
+}
+
+.search-page-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.search-page-form input {
+  width: min(360px, 100%);
+  box-shadow: none;
+}
+
+.search-page-form button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--brown);
+  color: #fff;
+  padding: 10px 20px;
+  font: 800 13px "Montserrat", sans-serif;
+}
+
+.search-result-text {
+  margin: 0 0 22px;
+  color: #6b5651;
+  font: 700 14px "Montserrat", sans-serif;
+}
+
+.browse-title h1 {
+  font-size: 36px;
+  line-height: 1.18;
+}
+
+.genre-page {
+  min-height: 382px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 190px));
+  justify-content: space-around;
+  align-items: center;
+  gap: 28px;
+  padding: 40px 26px 62px;
+}
+
+.genre-card {
+  aspect-ratio: 1 / 1.28;
+  display: grid;
+  place-items: center;
+  border: 1px solid #555;
+  border-radius: 20px;
+  box-shadow: inset 9px 9px 14px rgba(0, 0, 0, .28);
+  font: 800 31px/1.15 "Montserrat", sans-serif;
+  text-align: center;
+}
+
+.genre-card.is-long-label {
+  padding: 18px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+
+.slim-header {
+  min-height: 88px;
+}
+
+.slim-header h1 {
+  color: var(--brown);
+  font-size: 51px;
+  line-height: 1;
+}
+
+.discover-page-header {
+  min-height: 116px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.discover-page-header h1 {
+  margin: 0;
+  color: var(--brown);
+  font: 50px/.92 "Gravitas One", Georgia, serif;
+}
+
+.discover-page-header p {
+  margin: 2px 0 0;
+  color: #6b6260;
+  font: 35px/1 "Montserrat", sans-serif;
+  letter-spacing: 9px;
+  font-weight: 400;
+}
+
+.discover-books {
+  min-height: 370px;
+  padding: 50px 20px 72px;
+}
+
+.auth-back {
+  display: inline-block;
+  margin: 10px 14px;
+}
+
+.auth-wrap {
+  min-height: calc(100vh - 55px);
+  display: grid;
+  place-items: start center;
+}
+
+.auth-card {
+  width: min(395px, calc(100% - 36px));
+  min-height: 430px;
+  display: grid;
+  align-content: start;
+  gap: 28px;
+  padding: 8px 20px 28px;
+  border: 1px solid #a78380;
+  border-radius: 11px;
+}
+
+.auth-card h1,
+.profile-setup h1,
+.profile-setup h2 {
+  margin: 0;
+  color: var(--tan);
+  text-align: center;
+}
+
+.auth-card h1 {
+  font: 700 22px "Libre Baskerville", Georgia, serif;
+}
+
+.auth-card label,
+.profile-setup label,
+.profile-setup legend {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+
+input,
+textarea {
+  border: 1px solid #777;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 2px 4px 3px rgba(0, 0, 0, .18);
+  padding: 10px 14px;
+  font: 15px "Montserrat", sans-serif;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:hover,
+input:focus,
+textarea:hover,
+textarea:focus {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(213, 83, 85, 0.1);
+  border-color: var(--tan);
+  transform: scale(1.02);
+}
+
+.auth-card input {
+  width: min(258px, 100%);
+}
+
+.auth-card button,
+.profile-setup button,
+.review-form button {
+  justify-self: end;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brown);
+  color: #fff;
+  box-shadow: 2px 4px 3px rgba(0, 0, 0, .25);
+  padding: 12px 26px;
+  font: 800 17px "Montserrat", sans-serif;
+  letter-spacing: 3px;
+}
+
+.auth-card button:hover,
+.profile-setup button:hover,
+.review-form button:hover,
+.auth-card button:focus-visible,
+.profile-setup button:focus-visible,
+.review-form button:focus-visible {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 16px rgba(85, 45, 47, 0.4);
+}
+
+.auth-card button:active,
+.profile-setup button:active,
+.review-form button:active {
+  transform: scale(0.96);
+}
+
+.auth-card p {
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.auth-card p a {
+  color: #8d8a63;
+  text-decoration: underline;
+}
+
+.profile-setup {
+  min-height: calc(100vh - 55px);
+  padding: 0 20px 36px;
+}
+
+.profile-setup form {
+  display: grid;
+  gap: 14px;
+}
+
+.profile-setup h1 {
+  font: 800 31px "Montserrat", sans-serif;
+}
+
+.profile-setup h2 {
+  font: 800 25px "Montserrat", sans-serif;
+}
+
+.profile-setup input {
+  width: min(258px, 100%);
+}
+
+.profile-setup fieldset {
+  width: min(378px, 100%);
+  margin: 0;
+  padding: 8px 16px 16px;
+  border: 1px solid #777;
+  border-radius: 20px;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 72px);
+  gap: 10px;
+}
+
+.avatar-grid input {
+  position: absolute;
+  opacity: 0;
+}
+
+.avatar-grid span {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.avatar-grid img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.avatar-grid input:checked + span {
+  outline: 2px solid var(--brown);
+  outline-offset: 2px;
+}
+
+.profile-setup button {
+  justify-self: end;
+  align-self: end;
+  margin-right: 30px;
+}
+
+.detail-header {
+  min-height: 40px;
+  justify-content: flex-end;
+  border-bottom: 0;
+}
+
+.detail-page {
+  padding: 0 40px 24px;
+}
+
+.book-detail-empty {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.cover-placeholder {
+  width: 125px;
+  height: 185px;
+  border: 1px dashed #b9aaa3;
+  background: #f2ebe7;
+}
+
+.book-detail-empty h1 {
+  margin: 0;
+  font: 700 28px "Libre Baskerville", Georgia, serif;
+}
+
+.muted {
+  color: #8f7872;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rating-row button {
+  border: 0;
+  background: transparent;
+  color: #f5b313;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.review-form {
+  max-width: 665px;
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #555;
+  border-radius: 28px;
+}
+
+.review-form textarea {
+  width: 100%;
+  min-height: 86px;
+  border-radius: 14px;
+  resize: vertical;
+}
+
+.empty-reviews {
+  max-width: 665px;
+  margin-top: 12px;
+  padding: 28px;
+  border: 1px dashed #c9bab5;
+  border-radius: 28px;
+  color: #8c7470;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav-links,
+  .search-form {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 30px 24px;
+  }
+
+  .hero-copy h1 {
+    font-size: 52px;
+  }
+
+  .about-section,
+  .genre-page,
+  .book-detail-empty {
+    grid-template-columns: 1fr;
+  
+  }
+
+  .page-header h1 {
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  .genre-page {
+    justify-items: center;
+  }
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+  padding: 2rem 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.book-card {
+  text-align: center;
+  background: linear-gradient(145deg, #fefaf8, rgba(251, 247, 244, 0.95));
+  border-radius: 24px;
+  padding: 1.8rem 1.2rem 1.5rem;
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(134, 90, 60, 0.25);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.book-card:hover {
+  transform: translateY(-16px) scale(1.03);
+  box-shadow: 
+    0 35px 60px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(213, 83, 85, 0.2),
+    0 20px 40px rgba(85, 45, 47, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.book-card:hover .book-img-wrap {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  transform: scale(1.02);
+}
+
+.book-card:hover img {
+  transform: scale(1.18);
+}
+
+.book-card-link:hover .book-card h3,
+.book-card-link:hover .book-author {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  color: var(--brown);
+}
+
+.book-card-link {
+  display: block;
+  position: relative;
+}
+
+.book-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  margin-bottom: 1rem;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.book-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-card h3 {
+  margin: 0 0 0.75rem;
+  font: 1.15rem/1.25 "Libre Baskerville", serif;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-author {
+  margin: 0 0 1rem;
+  font: 900 1rem/1.25 "Libre Baskerville", serif;
+  color: #5a4a45;
+  letter-spacing: 0.5px;
+}
+
+.book-rating {
+  margin: 0;
+  font: 14px/1 "Libre Baskerville", Georgia, serif;
+  color: #111;
+}
+
+.book-rating span {
+  color: #f7b400;
+}
+
+.book-review-count {
+  margin: 5px 0 0;
+  color: #8a716a;
+  font: 11px/1 "Montserrat", sans-serif;
+}
+
+@media (max-width: 700px) {
+  .book-page {
+    padding-inline: 24px;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+    gap: 34px 24px;
+  }
+}
+
+.book-detail {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  gap: 12px;
+  max-width: 670px;
+  align-items: start;
+}
+
+.detail-cover {
+  width: 125px;
+  height: 185px;
+  object-fit: cover;
+}
+
+.detail-info h1 {
+  margin: 0;
+  font: 700 27px/1.15 "Libre Baskerville", Georgia, serif;
+}
+
+.bookmark-icon {
+  width: 16px;
+  height: 19px;
+  display: inline-block;
+  background: #ffc516;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+}
+
+.detail-author,
+.detail-description {
+  margin: 4px 0;
+  font: 14px/1.2 "Libre Baskerville", Georgia, serif;
+}
+
+.detail-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stars {
+  --percent: calc(var(--rating) / 5 * 100%);
+  display: inline-block;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.stars::before {
+  content: "★★★★★";
+  background: linear-gradient(90deg, #ffc400 var(--percent), #9b9b9b var(--percent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.detail-rating strong {
+  font: 700 18px "Libre Baskerville", Georgia, serif;
+}
+
+.detail-rating small {
+  color: #b6a9a4;
+  font-size: 8px;
+}
+
+.detail-tags {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+.detail-tags span {
+  padding: 2px 7px;
+  border: 1px solid #9f8c88;
+  border-radius: 999px;
+  background: #d9c9c6;
+  font-size: 10px;
+}
+
+.add-review-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0 12px 10px;
+  border: 0;
+  background: transparent;
+  font: 700 9px "Montserrat", sans-serif;
+  cursor: pointer;
+}
+
+.add-review-button span {
+  width: 12px;
+  height: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d8cbc6;
+  color: #4b3634;
+}
+
+.review-compose {
+  padding-bottom: 18px;
+}
+
+.compose-book {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.compose-book img {
+  width: 68px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.compose-book h2 {
+  margin: 0;
+  font: 700 26px "Libre Baskerville", Georgia, serif;
+}
+
+.compose-book p {
+  margin: 0;
+  font: 15px "Libre Baskerville", Georgia, serif;
+}
+
+.review-compose-form {
+  display: grid;
+  gap: 10px;
+}
+
+.rating-input {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 18px "Libre Baskerville", Georgia, serif;
+}
+
+.rating-input legend {
+  float: left;
+  margin-right: 4px;
+}
+
+.rating-input input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rating-input span {
+  color: rgba(75, 54, 52, 0.32);
+  cursor: pointer;
+  font-size: 31px;
+}
+
+.rating-input span.is-active {
+  color: #f8b400;
+}
+
+.review-textarea-label {
+  display: grid;
+  gap: 6px;
+  font: 18px "Libre Baskerville", Georgia, serif;
+}
+
+.review-compose-form textarea {
+  min-height: 225px;
+  border-radius: 20px;
+  box-shadow: none;
+  resize: vertical;
+}
+
+.review-compose-form button {
+  justify-self: end;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brown);
+  color: #fff;
+  padding: 8px 24px;
+  font: 800 12px "Montserrat", sans-serif;
+}
+
+.review-list {
+  display: grid;
+  gap: 12px;
+  max-width: 665px;
+}
+
+.review-card {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 88px;
+  padding: 12px 18px;
+  border: 1px solid #555;
+  border-radius: 28px;
+}
+
+.review-avatar {
+  width: 32px !important;
+  max-width: 32px !important;
+  min-width: 32px;
+  height: 32px !important;
+  max-height: 32px !important;
+  min-height: 32px;
+  display: block !important;
+  align-self: start;
+  justify-self: center;
+  border-radius: 50%;
+  background: #ddd0cc;
+  overflow: hidden;
+  border: 1px solid #c5b6b1;
+  object-fit: cover;
+}
+
+.review-card h3 {
+  margin: 0;
+  font: 700 10px "Montserrat", sans-serif;
+}
+
+.review-card p {
+  margin: 2px 0;
+  font: 10px/1.2 "Montserrat", sans-serif;
+}
+
+.review-stars {
+  color: #ffc400;
+}
+
+.review-stars span {
+  color: #aaa;
+}
+
+.no-reviews {
+  max-width: 665px;
+  padding: 22px;
+  border: 1px dashed #c9bab5;
+  border-radius: 24px;
+  color: #8c7470;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .book-detail {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .detail-cover {
+    width: 90px;
+    height: 135px;
+  }
+}
+
+/* Visual refresh for the public reader experience */
+body {
+  border: 0;
+  background:
+    radial-gradient(circle at top left, rgba(213, 83, 85, 0.12), transparent 28rem),
+    linear-gradient(180deg, #fffaf7 0%, #f6eee9 100%);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 14px 34px;
+  border-bottom: 1px solid rgba(95, 85, 82, 0.2);
+  background: rgba(255, 250, 247, 0.9);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px rgba(85, 45, 47, 0.08);
+}
+
+.brand {
+  color: #6f3d36;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.nav-links {
+  gap: 12px;
+}
+
+.nav-links a {
+  border-radius: 999px;
+  padding: 9px 14px;
+  color: #5b4843;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  background: rgba(213, 83, 85, 0.12);
+  color: var(--brown);
+  transform: translateY(-1px);
+  text-shadow: none;
+}
+
+.search-form input {
+  height: 40px;
+  border: 1px solid rgba(85, 45, 47, 0.22);
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(85, 45, 47, 0.08);
+  color: #5b4843;
+  font-size: 14px;
+}
+
+.hero {
+  min-height: calc(100vh - 105px);
+  grid-template-columns: minmax(300px, 0.95fr) minmax(330px, 0.7fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(42px, 7vw, 86px) clamp(24px, 6vw, 76px);
+}
+
+.hero-copy h1 {
+  max-width: 620px;
+  color: #4e292d;
+  font-size: clamp(56px, 8vw, 104px);
+  line-height: 0.96;
+}
+
+.hero-copy p {
+  max-width: 500px;
+  margin-top: 24px;
+  color: #66504a;
+  font: 500 clamp(18px, 2.2vw, 26px)/1.45 "Montserrat", Arial, sans-serif;
+}
+
+.recommended {
+  max-width: 440px;
+  justify-self: end;
+  padding: 22px;
+  border: 1px solid rgba(134, 90, 60, 0.22);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 60px rgba(85, 45, 47, 0.14);
+}
+
+.recommended h2 {
+  margin-bottom: 16px;
+  color: #4e292d;
+  font-size: 22px;
+}
+
+.recommended-strip {
+  width: 100%;
+  height: 250px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.recommended-book:hover,
+.recommended-book:focus-visible {
+  flex-grow: 1.22;
+  transform: none;
+  box-shadow: none;
+}
+
+.round-next {
+  right: 20px;
+  left: auto;
+  top: auto;
+  bottom: 20px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #6f3d36;
+  box-shadow: 0 10px 22px rgba(85, 45, 47, 0.26);
+  font: 700 28px/1 Georgia, serif;
+}
+
+.discover-panel {
+  min-height: 540px;
+  padding: 28px 24px 88px;
+  background: #fffdfb;
+  border-top: 1px solid rgba(95, 85, 82, 0.14);
+  border-bottom: 1px solid rgba(95, 85, 82, 0.14);
+}
+
+.floating-title {
+  width: min(560px, calc(100% - 32px));
+  margin-top: 0;
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 18px;
+  background: #4e292d;
+  box-shadow: 0 18px 38px rgba(85, 45, 47, 0.22);
+  color: #fff7f1;
+  font-size: clamp(18px, 3vw, 28px);
+  line-height: 1.25;
+}
+
+.icon-field {
+  width: min(680px, 100%);
+  height: 370px;
+  margin-top: 44px;
+}
+
+.bubble {
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(134, 90, 60, 0.28);
+  background: #f8ece6;
+  box-shadow: 0 18px 36px rgba(85, 45, 47, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-size: 62px;
+}
+
+.bubble:hover,
+.bubble:focus-visible {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 24px 42px rgba(85, 45, 47, 0.2);
+}
+
+.search {
+  font-size: 78px;
+}
+
+.crown {
+  left: calc(50% - 60px);
+}
+
+.about-section {
+  min-height: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
+  gap: clamp(28px, 6vw, 80px);
+  padding: 72px clamp(24px, 6vw, 76px) 100px;
+}
+
+.about-section h2 {
+  color: #4e292d;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.about-section p {
+  max-width: 720px;
+  margin-top: 12px;
+  color: #5f504c;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.socials {
+  grid-template-columns: repeat(3, 58px);
+  gap: 16px;
+}
+
+.social-icon {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(134, 90, 60, 0.12);
+  box-shadow: 0 12px 24px rgba(85, 45, 47, 0.1);
+}
+
+footer {
+  border-top: 1px solid rgba(95, 85, 82, 0.16);
+  background: #fffaf7;
+  box-shadow: none;
+}
+
+.detail-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 54px) 64px;
+}
+
+.book-detail {
+  max-width: none;
+  grid-template-columns: minmax(180px, 250px) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 56px);
+  align-items: stretch;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid rgba(134, 90, 60, 0.18);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 28px 70px rgba(85, 45, 47, 0.12);
+}
+
+.detail-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: 18px;
+  box-shadow: 0 22px 38px rgba(28, 18, 17, 0.22);
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.detail-info h1 {
+  color: #3f2427;
+  font-size: clamp(30px, 5vw, 58px);
+  line-height: 1.08;
+}
+
+.bookmark-icon {
+  width: 22px;
+  height: 28px;
+  margin-left: 8px;
+  vertical-align: 0.08em;
+}
+
+.detail-author,
+.detail-description {
+  color: #5f504c;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.detail-author {
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.detail-description {
+  max-width: 720px;
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.detail-rating {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.stars::before {
+  content: "\2605\2605\2605\2605\2605";
+}
+
+.detail-rating small {
+  border-radius: 999px;
+  background: #f3e8e2;
+  color: #6d5550;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.detail-tags {
+  margin-top: 20px;
+}
+
+.detail-tags span {
+  border: 0;
+  background: #ead7ce;
+  color: #5a332f;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.add-review-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 24px 0 22px;
+  border: 1px solid rgba(85, 45, 47, 0.14);
+  border-radius: 999px;
+  background: #6f3d36;
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(85, 45, 47, 0.24);
+  padding: 0 22px 0 14px;
+  font: 800 15px "Montserrat", Arial, sans-serif;
+}
+
+.add-review-button span {
+  width: 28px;
+  height: 28px;
+  background: #fff7f1;
+  color: #6f3d36;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.add-review-button:hover,
+.add-review-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(85, 45, 47, 0.3);
+}
+
+.review-compose {
+  max-width: 820px;
+  margin-bottom: 28px;
+  padding: 22px;
+  border: 1px solid rgba(134, 90, 60, 0.18);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 44px rgba(85, 45, 47, 0.1);
+}
+
+.compose-book {
+  grid-template-columns: 84px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.compose-book img {
+  width: 84px;
+  height: 124px;
+  border-radius: 12px;
+  box-shadow: 0 12px 22px rgba(28, 18, 17, 0.16);
+}
+
+.compose-book h2 {
+  color: #3f2427;
+  font-size: clamp(24px, 3vw, 36px);
+}
+
+.review-compose-form {
+  gap: 16px;
+}
+
+.rating-input {
+  gap: 8px;
+  color: #4b3634;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.rating-input span {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.review-textarea-label {
+  color: #4b3634;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.review-compose-form textarea {
+  width: 100%;
+  min-height: 180px;
+  border: 1px solid rgba(85, 45, 47, 0.18);
+  border-radius: 18px;
+  background: #fffdfb;
+  box-shadow: none;
+  line-height: 1.55;
+}
+
+.review-compose-form button {
+  min-height: 44px;
+  padding: 0 28px;
+  box-shadow: 0 12px 24px rgba(85, 45, 47, 0.2);
+  font-size: 13px;
+}
+
+.review-list {
+  max-width: 820px;
+  gap: 14px;
+}
+
+.review-card {
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 16px;
+  min-height: 112px;
+  padding: 18px 20px;
+  border: 1px solid rgba(134, 90, 60, 0.18);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 14px 34px rgba(85, 45, 47, 0.08);
+}
+
+.review-avatar {
+  width: 44px !important;
+  max-width: 44px !important;
+  min-width: 44px;
+  height: 44px !important;
+  max-height: 44px !important;
+  min-height: 44px;
+}
+
+.review-card h3 {
+  color: #3f2427;
+  font-size: 14px;
+}
+
+.review-card p {
+  color: #5f504c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.review-stars {
+  color: #f5b313 !important;
+  font-size: 15px !important;
+  letter-spacing: 1px;
+}
+
+.no-reviews {
+  max-width: 820px;
+  background: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    padding: 12px 18px;
+  }
+
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    padding: 36px 20px 48px;
+  }
+
+  .hero-copy p br {
+    display: none;
+  }
+
+  .recommended {
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  .recommended-strip {
+    height: 210px;
+  }
+
+  .icon-field {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(118px, 1fr));
+    gap: 16px;
+  }
+
+  .bubble,
+  .flower,
+  .search,
+  .crown,
+  .heart,
+  .chart {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+    padding: 54px 20px 78px;
+  }
+
+  .book-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-cover {
+    max-width: 240px;
+  }
+
+  .add-review-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .review-compose,
+  .review-card {
+    border-radius: 18px;
+  }
+
+  .compose-book {
+    grid-template-columns: 68px 1fr;
+  }
+
+  .compose-book img {
+    width: 68px;
+    height: 100px;
+  }
+}
+
+.admin-body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: #f8f4f1;
+  border: 1px solid #111;
+}
+
+.admin-sidebar {
+  background: #c0a28b;
+  border-right: 1px solid #6f625b;
+}
+
+.admin-side-title {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px;
+  color: #87513a;
+  font: 25px/.95 "Gravitas One", Georgia, serif;
+}
+
+.admin-side-title span {
+  width: 32px;
+  height: 1px;
+  display: block;
+  margin-right: -32px;
+  background: #775f52;
+}
+
+.admin-side-title span:nth-child(2) {
+  transform: translateY(7px);
+}
+
+.admin-side-title span:nth-child(3) {
+  transform: translateY(-7px);
+}
+
+.admin-nav {
+  display: grid;
+  border-top: 1px solid #745f53;
+}
+
+.admin-nav a {
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid #745f53;
+  color: #895139;
+  font: 800 14px "Montserrat", sans-serif;
+}
+
+.admin-nav a:hover,
+.admin-nav a:focus-visible {
+  transform: translateX(4px) scale(1.03);
+  background: rgba(248, 244, 241, 0.8);
+  box-shadow: inset 4px 0 0 var(--tan);
+}
+
+.admin-nav a.is-active:hover {
+  transform: scale(1.02);
+}
+
+.admin-nav a.is-active {
+  background: #f8f4f1;
+}
+
+.admin-shell {
+  min-width: 0;
+}
+
+.admin-topbar {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 78px;
+  padding: 10px 28px;
+  border-bottom: 1px solid #706761;
+}
+
+.admin-search input {
+  width: 182px;
+  height: 29px;
+  border: 1px solid #222;
+  box-shadow: none;
+  color: #b8917d;
+  text-align: center;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #7a462f;
+  font: 700 13px "Libre Baskerville", Georgia, serif;
+}
+
+.admin-profile img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.admin-profile small {
+  display: block;
+  color: #111;
+  font: 800 7px "Montserrat", sans-serif;
+}
+
+.admin-content {
+  padding: 8px 8px 60px 18px;
+}
+
+.admin-heading {
+  margin: 0 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #8d8783;
+  color: #050505;
+  text-shadow: 3px 4px 3px rgba(0, 0, 0, .22);
+  font: 800 27px/1 "Montserrat", sans-serif;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 155px);
+  gap: 31px 43px;
+  width: max-content;
+  margin: 20px 0 0 30px;
+}
+
+.admin-stats article {
+  height: 87px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border-radius: 10px;
+  background: #54382d;
+  color: #fff;
+}
+
+.admin-stats strong {
+  font: 800 34px/1 "Montserrat", sans-serif;
+}
+
+.admin-stats span {
+  font: 700 10px "Montserrat", sans-serif;
+}
+
+.admin-list,
+.admin-book-table {
+  display: grid;
+}
+
+.admin-user-row {
+  min-height: 65px;
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #8d8783;
+  padding: 8px 38px 8px 4px;
+}
+
+.admin-user-row img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.admin-user-row strong {
+  color: #8b4b33;
+  font: 700 13px "Libre Baskerville", Georgia, serif;
+}
+
+.admin-user-row a,
+.admin-small-link {
+  width: max-content;
+  border-radius: 999px;
+  background: #ffbebd;
+  color: #f21218;
+  padding: 4px 9px;
+  font: 10px "Montserrat", sans-serif;
+}
+
+.admin-title-row {
+  display: flex;
+  align-items: start;
+  gap: 18px;
+}
+
+.admin-title-row .admin-heading {
+  flex: 1;
+}
+
+.admin-add-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font: 18px "Montserrat", sans-serif;
+}
+
+.admin-add-link span {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #54302e;
+  color: #fff;
+  font-weight: 800;
+}
+
+.admin-book-head,
+.admin-book-row {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) 245px;
+  border-bottom: 1px solid #8d8783;
+}
+
+.admin-book-head {
+  min-height: 22px;
+  text-align: center;
+  font: 18px "Montserrat", sans-serif;
+}
+
+.admin-book-head span:first-child,
+.admin-book-row .admin-book-info {
+  border-right: 1px solid #8d8783;
+}
+
+.admin-book-row {
+  min-height: 95px;
+  align-items: center;
+}
+
+.admin-book-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 14px;
+}
+
+.admin-book-info img {
+  width: 44px;
+  height: 66px;
+  object-fit: cover;
+}
+
+.admin-book-info strong,
+.admin-book-info small {
+  display: block;
+  color: #111;
+  font: 11px "Montserrat", sans-serif;
+}
+
+.admin-actions {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+.admin-actions a {
+  min-width: 66px;
+  min-height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #958f86;
+  border-radius: 8px;
+  box-shadow: 1px 2px 2px rgba(0, 0, 0, .35);
+  font: 18px "Montserrat", sans-serif;
+}
+
+.admin-actions a:hover,
+.admin-actions a:focus-visible {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.admin-actions a:active {
+  transform: scale(0.95);
+}
+
+.admin-edit {
+  background: #ffe18d;
+  color: #af5b00;
+}
+
+.admin-delete {
+  background: #ff8d8d;
+  color: #ff0000;
+}
+
+.admin-book-table.is-compact {
+  margin-top: 8px;
+}
+
+.admin-book-table.is-compact .admin-book-row {
+  grid-template-columns: 1fr auto;
+  padding-right: 28px;
+}
+
+.admin-book-table.is-compact .admin-book-info {
+  border-right: 0;
+}
+
+.admin-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 104px);
+  gap: 18px 25px;
+  justify-content: center;
+  max-width: 440px;
+  margin-top: 14px;
+}
+
+.admin-category-card {
+  width: 104px;
+  height: 142px;
+  display: grid;
+  place-items: center;
+  white-space: pre-line;
+  border: 1px solid #6f6f6f;
+  border-radius: 20px;
+  box-shadow: inset 7px 7px 10px rgba(0, 0, 0, .28);
+  color: #050505;
+  text-align: center;
+  font: 800 22px/1.05 "Montserrat", sans-serif;
+}
+
+.admin-category-card.is-add {
+  grid-column: 1;
+  background: #cbb8b6;
+}
+
+.admin-empty {
+  margin: 24px;
+  color: #8a716a;
+  font: 700 14px "Montserrat", sans-serif;
+}
+
+.admin-message {
+  margin: 0 0 12px;
+  width: max-content;
+  border-radius: 999px;
+  background: #ffdbdb;
+  color: #b5161a;
+  padding: 8px 14px;
+  font: 700 12px "Montserrat", sans-serif;
+}
+
+.admin-form,
+.admin-confirm,
+.admin-review-panel {
+  max-width: 520px;
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 18px;
+  border: 1px solid #8d8783;
+  border-radius: 12px;
+  background: #fffdfa;
+}
+
+.admin-form.is-small {
+  max-width: 360px;
+}
+
+.admin-form label {
+  display: grid;
+  gap: 6px;
+  color: #7a462f;
+  font: 800 13px "Montserrat", sans-serif;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.admin-form textarea {
+  resize: vertical;
+}
+
+.admin-cover-preview,
+.admin-confirm img {
+  width: 76px;
+  height: 112px;
+  object-fit: cover;
+}
+
+.admin-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-form-actions button,
+.admin-form-actions a {
+  min-height: 36px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  font: 800 12px "Montserrat", sans-serif;
+}
+
+.admin-form-actions button {
+  background: #54382d;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-form-actions a {
+  background: #eaded7;
+  color: #6f4737;
+}
+
+.admin-confirm h2 {
+  margin: 0;
+  color: #54382d;
+  font: 800 19px "Montserrat", sans-serif;
+}
+
+.admin-confirm p {
+  margin: 0;
+  color: #7d6860;
+  font: 13px "Montserrat", sans-serif;
+}
+
+.admin-review-panel {
+  max-width: 680px;
+}
+
+.admin-review-panel h2 {
+  margin: 0;
+  color: #54382d;
+  font: 800 18px "Montserrat", sans-serif;
+}
+
+.admin-review-panel article {
+  border-top: 1px solid #c7bbb5;
+  padding-top: 10px;
+}
+
+.admin-review-panel strong,
+.admin-review-panel span,
+.admin-review-panel p {
+  display: block;
+  margin: 0 0 4px;
+}
+
+.admin-review-panel span {
+  color: #f7b400;
+}
+
+@media (max-width: 760px) {
+  .admin-body {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    border-right: 0;
+  }
+
+  .admin-topbar,
+  .admin-title-row {
+    flex-wrap: wrap;
+  }
+
+  .admin-book-head,
+  .admin-book-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-book-head span:first-child,
+  .admin-book-row .admin-book-info {
+    border-right: 0;
+  }
+}
+
+/* Bootstrap powered warm professional refresh */
+:root {
+  --paper: #fffaf5;
+  --ink: #211716;
+  --brown: #56302c;
+  --brown-2: #7b4c3b;
+  --tan: #a87552;
+  --cream: #f8efe7;
+  --soft: #efe0d5;
+  --line: #d8c5b8;
+  --accent: #b85c4a;
+  --shadow-soft: 0 18px 48px rgba(70, 40, 31, 0.12);
+  --shadow-lift: 0 28px 68px rgba(70, 40, 31, 0.2);
+}
+
+html {
+  background: #f4e8dc;
+}
+
+body {
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(86, 48, 44, 0.08), transparent 34%),
+    linear-gradient(180deg, #fffaf5 0%, #f5eadf 52%, #fffaf5 100%);
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.site-header {
+  grid-template-columns: auto minmax(260px, 1fr) minmax(190px, 290px) auto;
+  gap: clamp(14px, 2.5vw, 30px);
+  width: min(1180px, calc(100% - 32px));
+  min-height: 76px;
+  margin: 16px auto 0;
+  padding: 12px 18px;
+  border: 1px solid rgba(123, 76, 59, 0.16);
+  border-radius: 22px;
+  background: rgba(255, 250, 245, 0.88);
+  box-shadow: var(--shadow-soft);
+}
+
+.brand {
+  color: var(--brown);
+  letter-spacing: 0.01em;
+}
+
+.nav-links {
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-links a {
+  color: #5b4540;
+  font-weight: 800;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  background: #efe0d5;
+  color: var(--brown);
+}
+
+.search-form {
+  position: relative;
+}
+
+.search-form .search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  z-index: 2;
+  color: #a87552;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-form input {
+  padding-left: 42px;
+}
+
+.profile-icon {
+  border: 2px solid #fff;
+  background: linear-gradient(145deg, #4a2825, #8b5a42);
+  box-shadow: 0 10px 22px rgba(86, 48, 44, 0.22);
+}
+
+.hero {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.hero-copy h1,
+.floating-title,
+.detail-info h1,
+.compose-book h2 {
+  letter-spacing: 0;
+}
+
+.hero-copy h1 {
+  text-wrap: balance;
+}
+
+.hero-copy p {
+  color: #674f49;
+}
+
+.recommended {
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(250, 240, 232, 0.82));
+}
+
+.recommended h2 {
+  font-weight: 700;
+}
+
+.recommended-strip,
+.book-img-wrap,
+.detail-cover,
+.compose-book img {
+  background: #ead8ca;
+}
+
+.discover-panel {
+  margin-top: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 250, 0.94), rgba(247, 235, 225, 0.94));
+}
+
+.bubble {
+  color: var(--brown);
+}
+
+.bubble:nth-child(2n) {
+  background: #f0ddd0;
+}
+
+.bubble:nth-child(3n) {
+  background: #fff5ed;
+}
+
+.top-button,
+.floating-top-button,
+.more-button,
+.add-review-button,
+.auth-card button,
+.profile-setup button,
+.review-form button,
+.review-compose-form button,
+.search-page-form button {
+  border: 0;
+  background: linear-gradient(135deg, #4f2c29, #8f5b43);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(86, 48, 44, 0.22);
+}
+
+.more-button {
+  width: max-content;
+  min-width: 190px;
+  height: auto;
+  padding: 13px 26px;
+  font: 800 15px "Montserrat", Arial, sans-serif;
+}
+
+.book-page {
+  width: min(1220px, 100%);
+  margin: 0 auto;
+}
+
+.book-grid {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: clamp(22px, 3vw, 36px);
+  padding: clamp(28px, 4vw, 52px) clamp(16px, 2vw, 26px);
+}
+
+.book-card {
+  height: 100%;
+  border-radius: 18px;
+  padding: 16px;
+  background: rgba(255, 252, 248, 0.9);
+  box-shadow: var(--shadow-soft);
+}
+
+.book-card:hover,
+.book-card:focus-within {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lift);
+}
+
+.book-card-link {
+  height: 100%;
+}
+
+.book-img-wrap {
+  height: 280px;
+  border-radius: 14px;
+}
+
+.book-card h3 {
+  min-height: 2.8em;
+  color: #342321;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.book-author {
+  color: #76594f;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.book-rating {
+  width: max-content;
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: #f4e5d9;
+  color: #5d3a32;
+  padding: 7px 12px;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.genre-page {
+  width: min(980px, 100%);
+  min-height: calc(100vh - 170px);
+  margin: 0 auto;
+}
+
+.genre-card {
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 252, 248, 0.96), rgba(239, 224, 213, 0.95));
+  color: var(--brown);
+  box-shadow: var(--shadow-soft);
+  text-decoration: none;
+}
+
+.genre-card:hover,
+.genre-card:focus-visible {
+  color: #fff;
+  background: linear-gradient(135deg, #4f2c29, #936047);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lift);
+}
+
+.empty-grid,
+.empty-reviews,
+.no-reviews {
+  border: 1px dashed rgba(123, 76, 59, 0.28);
+  border-radius: 18px;
+  background: rgba(255, 252, 248, 0.72);
+}
+
+.auth-wrap {
+  place-items: center;
+  padding: 28px 16px 56px;
+}
+
+.auth-card,
+.profile-setup fieldset,
+.review-form,
+.review-compose,
+.review-card,
+.book-detail {
+  border: 1px solid rgba(123, 76, 59, 0.16);
+  background: rgba(255, 252, 248, 0.88);
+  box-shadow: var(--shadow-soft);
+}
+
+.auth-card {
+  gap: 20px;
+  min-height: 0;
+  padding: 30px;
+  border-radius: 22px;
+}
+
+.auth-card h1,
+.profile-setup h1,
+.profile-setup h2 {
+  color: var(--brown);
+}
+
+input,
+textarea,
+select,
+.form-control {
+  border-color: rgba(123, 76, 59, 0.22);
+  background-color: #fffdfb;
+  color: #372522;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.form-control:focus {
+  border-color: var(--tan);
+  box-shadow: 0 0 0 0.25rem rgba(168, 117, 82, 0.18);
+}
+
+.page-header,
+.detail-header,
+.discover-page-header {
+  width: min(1180px, calc(100% - 32px));
+  margin: 16px auto 0;
+  border: 1px solid rgba(123, 76, 59, 0.16);
+  border-radius: 20px;
+  background: rgba(255, 250, 245, 0.82);
+  box-shadow: var(--shadow-soft);
+}
+
+.review-card {
+  border-radius: 18px;
+}
+
+.review-avatar {
+  border: 2px solid #fff;
+  box-shadow: 0 8px 18px rgba(70, 40, 31, 0.14);
+}
+
+footer {
+  margin-top: 18px;
+  color: #76594f;
+  background: rgba(255, 250, 245, 0.9);
+}
+
+@media (max-width: 860px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    width: min(100% - 20px, 720px);
+    border-radius: 18px;
+  }
+
+  .nav-links,
+  .search-form {
+    grid-column: 1 / -1;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .nav-links a {
+    padding: 8px 10px;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .book-card {
+    padding: 12px;
+  }
+
+  .book-img-wrap {
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+}
+
+@media (max-width: 520px) {
+  .book-grid {
+    gap: 18px 12px;
+    padding-inline: 8px;
+  }
+
+  .book-card h3 {
+    font-size: 0.86rem;
+  }
+
+  .book-author,
+  .book-rating {
+    font-size: 0.76rem;
+  }
+
+  .auth-card {
+    padding: 24px 18px;
+  }
+}
